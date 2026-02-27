@@ -1,11 +1,12 @@
-
-
 class Note {
   String title;
   String content;
   String category;
-  String date;       // store date as String for simplicity
-  int colorValue;    // store Color as int
+  String date;
+  int colorValue;
+
+  bool isFavorite; // for heart
+  bool isDeleted;  // for Recycle Bin
 
   Note({
     required this.title,
@@ -13,9 +14,10 @@ class Note {
     required this.category,
     required this.date,
     required this.colorValue,
+    this.isFavorite = false,
+    this.isDeleted = false,
   });
 
-  // Convert Note object to JSON
   Map<String, dynamic> toJson() {
     return {
       'title': title,
@@ -23,10 +25,11 @@ class Note {
       'category': category,
       'date': date,
       'colorValue': colorValue,
+      'isFavorite': isFavorite,
+      'isDeleted': isDeleted,
     };
   }
 
-  // Convert JSON to Note object
   factory Note.fromJson(Map<String, dynamic> json) {
     return Note(
       title: json['title'],
@@ -34,6 +37,8 @@ class Note {
       category: json['category'],
       date: json['date'],
       colorValue: json['colorValue'],
+      isFavorite: json['isFavorite'] ?? false,
+      isDeleted: json['isDeleted'] ?? false,
     );
   }
 }
